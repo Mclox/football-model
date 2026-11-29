@@ -1,71 +1,9 @@
 {
  "league": "Liga Portugal Betclic",
- "generated_at": "2026-11-28T15:43:54Z",
- "round_start": "2026-11-28",
+ "generated_at": "2026-11-29T15:45:11Z",
+ "round_start": "2026-11-29",
  "round_end": "2026-11-30",
  "games": [
-  {
-   "match": "Academico Viseu v Alverca",
-   "date": "2026-11-28",
-   "time": "18:00",
-   "chances": {
-    "H": 0.356,
-    "D": 0.305,
-    "A": 0.339,
-    "over25": 0.473,
-    "btts": 0.53
-   },
-   "prices": {
-    "H": 2.53,
-    "D": 3.13,
-    "A": 2.76,
-    "over25": 1.96,
-    "under25": 1.77
-   },
-   "best": [],
-   "closest": {
-    "market": "Draw no bet",
-    "selection": "A",
-    "label": "Alverca draw no bet",
-    "p_model": 0.4878,
-    "odds": 1.88,
-    "odds_source": "estimated",
-    "value": -0.0576,
-    "min_odds": 1.99,
-    "researched": null
-   }
-  },
-  {
-   "match": "Guimaraes v Estrela",
-   "date": "2026-11-28",
-   "time": "20:30",
-   "chances": {
-    "H": 0.554,
-    "D": 0.244,
-    "A": 0.202,
-    "over25": 0.538,
-    "btts": 0.526
-   },
-   "prices": {
-    "H": 1.67,
-    "D": 3.78,
-    "A": 4.66,
-    "over25": 1.77,
-    "under25": 1.97
-   },
-   "best": [],
-   "closest": {
-    "market": "O/U 2.5",
-    "selection": "Over",
-    "label": "Over 2.5 goals",
-    "p_model": 0.5376,
-    "odds": 1.77,
-    "odds_source": "real",
-    "value": -0.0484,
-    "min_odds": 1.82,
-    "researched": null
-   }
-  },
   {
    "match": "Gil Vicente v Estoril",
    "date": "2026-11-29",
@@ -89,10 +27,10 @@
     "market": "O/U 2.5",
     "selection": "Over",
     "label": "Over 2.5 goals",
-    "p_model": 0.493,
+    "p_model": 0.4929,
     "odds": 1.91,
     "odds_source": "real",
-    "value": -0.0584,
+    "value": -0.0586,
     "min_odds": 1.99,
     "researched": null
    }
