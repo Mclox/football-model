@@ -1902,5 +1902,19 @@
   "lat": 44.38225,
   "lon": 11.14261,
   "approx": true
+ },
+ "E2|Stevenage": {
+  "query": "stevenage",
+  "place": "Stevenage",
+  "lat": 51.90224,
+  "lon": -0.20256,
+  "approx": true
+ },
+ "E2|Mansfield": {
+  "query": "mansfield",
+  "place": "Mansfield",
+  "lat": 53.13333,
+  "lon": -1.2,
+  "approx": true
  }
 }
