@@ -1,6 +1,6 @@
 # Backtest results
 
-_Generated 2026-11-01T13:38:16Z. Parameters tuned on season 2425, evaluated out-of-sample on season 2526 with weekly walk-forward refits (no look-ahead)._
+_Generated 2026-12-03T07:51:22Z. Parameters tuned on season 2425, evaluated out-of-sample on season 2526 with weekly walk-forward refits (no look-ahead)._
 
 ## Tuned parameters
 
