@@ -1916,5 +1916,19 @@
   "lat": 53.13333,
   "lon": -1.2,
   "approx": true
+ },
+ "SC0|St Johnstone": {
+  "query": "johnstone",
+  "place": "Johnstone",
+  "lat": 55.82906,
+  "lon": -4.51605,
+  "approx": true
+ },
+ "I2|Mantova": {
+  "query": "mantova",
+  "place": "Mantovana",
+  "lat": 44.7321,
+  "lon": 8.62269,
+  "approx": true
  }
 }
