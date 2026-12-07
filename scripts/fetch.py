@@ -12,7 +12,7 @@ import json
 import numpy as np
 import pandas as pd
 
-from common import DATA, LEAGUES, RAW, get_logger, http_get, match_name, season_code, season_start_year
+from common import DATA, LEAGUES, RAW, get_logger, http_get, match_name, read_json, season_code, season_start_year
 
 log = get_logger("fetch")
 
@@ -40,7 +40,152 @@ def _read_csv_bytes(content: bytes) -> pd.DataFrame | None:
 def parse_dates(s: pd.Series) -> pd.Series:
     d = pd.to_datetime(s, format="%d/%m/%Y", errors="coerce")
     d2 = pd.to_datetime(s, format="%d/%m/%y", errors="coerce")
-    return d.fillna(d2)
+    d3 = pd.to_datetime(s, format="%Y-%m-%d", errors="coerce")
+    return d.fillna(d2).fillna(d3)
+
+
+def _normalize_history(h: pd.DataFrame) -> pd.DataFrame:
+    if h is None or h.empty:
+        return pd.DataFrame()
+    h = h.copy()
+    if not pd.api.types.is_datetime64_any_dtype(h["Date"]):
+        h["Date"] = parse_dates(h["Date"].astype(str))
+    h = h.dropna(subset=["Date", "HomeTeam", "AwayTeam", "FTHG", "FTAG"])
+    for c in h.columns:
+        if c not in ("Div", "Date", "Time", "HomeTeam", "AwayTeam", "Season", "Referee", "xGSource"):
+            h[c] = pd.to_numeric(h[c], errors="coerce")
+    if "Season" not in h.columns:
+        h["Season"] = [season_code(d.date()) for d in h["Date"]]
+    h["Season"] = h["Season"].astype(str).str.zfill(4)
+    return h.sort_values("Date").reset_index(drop=True)
+
+
+def load_history_from_raw(seasons: list[str] | None = None) -> pd.DataFrame:
+    """Rebuild match history from cached CSVs in data/raw/."""
+    frames = []
+    if seasons:
+        paths = [RAW / f"{s}_{lg}.csv" for s in seasons for lg in LEAGUES]
+    else:
+        paths = sorted(RAW.glob("*_*.csv"))
+    for p in paths:
+        if not p.exists():
+            continue
+        try:
+            df = pd.read_csv(p, low_memory=False)
+            if len(df) and "HomeTeam" in df.columns:
+                frames.append(df)
+        except Exception as e:  # noqa: BLE001
+            log.warning("could not read cached %s: %s", p.name, e)
+    return _normalize_history(pd.concat(frames, ignore_index=True)) if frames else pd.DataFrame()
+
+
+def load_history_from_track_record() -> pd.DataFrame:
+    """Reconstruct a fallback history DataFrame from settled games in data/track_record.json."""
+    ledger = read_json(DATA / "track_record.json")
+    if not ledger or not ledger.get("games"):
+        return pd.DataFrame()
+    rows = []
+    for g in ledger["games"].values():
+        res = g.get("result")
+        if not res or res.get("hg") is None or res.get("ag") is None:
+            continue
+        if g.get("league") not in LEAGUES:
+            continue
+        d_str = res.get("played") or g.get("date")
+        try:
+            d = dt.date.fromisoformat(str(d_str)[:10])
+        except ValueError:
+            continue
+        rows.append({
+            "Div": g["league"], "Date": pd.Timestamp(d), "Time": g.get("time"),
+            "HomeTeam": g["home"], "AwayTeam": g["away"],
+            "FTHG": int(res["hg"]), "FTAG": int(res["ag"]),
+            "Season": season_code(d),
+        })
+    if not rows:
+        return pd.DataFrame()
+    df = pd.DataFrame(rows)
+    for col in ("HTHG", "HTAG", "HS", "AS", "HST", "AST", "HF", "AF", "HC", "AC", "HY", "AY", "HR", "AR", "HxG", "AxG"):
+        df[col] = np.nan
+    df["Referee"] = None
+    return _normalize_history(df)
+
+
+def load_cached_history(seasons: list[str] | None = None) -> pd.DataFrame:
+    """Load match history from local caches: history.csv -> data/raw/*.csv -> track_record.json."""
+    hist_path = DATA / "history.csv"
+    if hist_path.exists():
+        try:
+            df = pd.read_csv(hist_path, parse_dates=["Date"], low_memory=False)
+            df = _normalize_history(df)
+            if len(df):
+                return df
+        except Exception as e:  # noqa: BLE001
+            log.warning("could not read %s: %s", hist_path.name, e)
+    raw_df = load_history_from_raw(seasons)
+    if len(raw_df):
+        log.info("history: loaded %d cached matches from data/raw/", len(raw_df))
+        return raw_df
+    tr_df = load_history_from_track_record()
+    if len(tr_df):
+        log.warning("history: using %d settled matches from data/track_record.json as offline fallback", len(tr_df))
+        return tr_df
+    return pd.DataFrame()
+
+
+def load_fixtures_from_predictions(today: dt.date | None = None) -> pd.DataFrame:
+    """Reconstruct upcoming fixtures (with cached odds) from data/predictions.json."""
+    pred = read_json(DATA / "predictions.json")
+    if not pred or not pred.get("games"):
+        return pd.DataFrame()
+    rows = []
+    for g in pred["games"]:
+        if g.get("league") not in LEAGUES:
+            continue
+        row = {
+            "Div": g["league"], "Date": pd.Timestamp(g["date"]), "Time": g.get("time"),
+            "HomeTeam": g["home"], "AwayTeam": g["away"], "BookSpread": g.get("book_spread", np.nan),
+        }
+        for ev in g.get("evals") or []:
+            mk, sel = ev.get("market"), ev.get("selection")
+            avg, mx = ev.get("avg_odds"), ev.get("odds")
+            if mk == "1X2" and sel in ("H", "D", "A"):
+                if avg:
+                    row[f"Avg{sel}"] = float(avg)
+                if mx:
+                    row[f"Max{sel}"] = float(mx)
+            elif mk == "O/U 2.5" and sel in ("Over", "Under"):
+                sym = ">2.5" if sel == "Over" else "<2.5"
+                if avg:
+                    row[f"Avg{sym}"] = float(avg)
+                if mx:
+                    row[f"Max{sym}"] = float(mx)
+        rows.append(row)
+    if not rows:
+        return pd.DataFrame()
+    df = pd.DataFrame(rows)
+    if today is not None:
+        upcoming = df[df["Date"] >= pd.Timestamp(today)]
+        if len(upcoming):
+            df = upcoming
+    return df.reset_index(drop=True)
+
+
+def load_cached_fixtures(today: dt.date | None = None) -> pd.DataFrame:
+    """Load fixtures from local caches: data/fixtures.csv -> data/predictions.json."""
+    fx_path = DATA / "fixtures.csv"
+    if fx_path.exists():
+        try:
+            df = pd.read_csv(fx_path, parse_dates=["Date"])
+            if len(df):
+                return df
+        except Exception as e:  # noqa: BLE001
+            log.warning("could not read %s: %s", fx_path.name, e)
+    pred_df = load_fixtures_from_predictions(today)
+    if len(pred_df):
+        log.warning("fixtures: reusing %d cached games from data/predictions.json", len(pred_df))
+        return pred_df
+    return pd.DataFrame()
 
 
 def bookmaker_spread(df: pd.DataFrame) -> pd.Series:
@@ -57,11 +202,11 @@ def fetch_fixtures(days: int = 7, today: dt.date | None = None) -> pd.DataFrame:
     today = today or dt.date.today()
     r = http_get(f"{FD_BASE}/fixtures.csv")
     if r is None:
-        log.error("fixtures.csv unavailable")
-        return pd.DataFrame()
+        log.error("fixtures.csv unavailable; trying local cache")
+        return load_cached_fixtures(today)
     df = _read_csv_bytes(r.content)
     if df is None or df.empty:
-        return pd.DataFrame()
+        return load_cached_fixtures(today)
     df = df[df["Div"].isin(LEAGUES)].copy()
     df["Date"] = parse_dates(df["Date"])
     start, end = pd.Timestamp(today), pd.Timestamp(today + dt.timedelta(days=days))
@@ -104,15 +249,9 @@ def fetch_history(seasons: list[str]) -> pd.DataFrame:
             if df is not None and len(df):
                 frames.append(df)
     if not frames:
-        return pd.DataFrame()
-    h = pd.concat(frames, ignore_index=True)
-    h["Date"] = parse_dates(h["Date"].astype(str))
-    h = h.dropna(subset=["Date", "HomeTeam", "AwayTeam", "FTHG", "FTAG"])
-    for c in h.columns:
-        if c not in ("Div", "Date", "Time", "HomeTeam", "AwayTeam", "Season", "Referee"):
-            h[c] = pd.to_numeric(h[c], errors="coerce")
-    h["Season"] = h["Season"].astype(str).str.zfill(4)
-    return h.sort_values("Date").reset_index(drop=True)
+        log.warning("no history downloaded; falling back to local cache")
+        return load_cached_history(seasons)
+    return _normalize_history(pd.concat(frames, ignore_index=True))
 
 
 # ---------------------------------------------------------------- Understat xG
@@ -190,12 +329,16 @@ def fetch_clubelo(date: dt.date | None = None) -> pd.DataFrame:
     date = date or dt.date.today()
     for back in range(4):
         d = date - dt.timedelta(days=back)
-        r = http_get(f"http://api.clubelo.com/{d.isoformat()}", retries=2, timeout=20)
+        r = http_get(f"http://api.clubelo.com/{d.isoformat()}")
         if r is not None and r.text.startswith("Rank"):
             df = pd.read_csv(io.StringIO(r.text))
             df.to_csv(DATA / "clubelo.csv", index=False)
             log.info("clubelo: %d clubs (%s)", len(df), d)
             return df
+    ce_path = DATA / "clubelo.csv"
+    if ce_path.exists():
+        log.warning("ClubElo unavailable; reusing cached %s", ce_path.name)
+        return pd.read_csv(ce_path)
     log.warning("ClubElo unavailable; the built-in Elo will be used on its own")
     return pd.DataFrame()
 

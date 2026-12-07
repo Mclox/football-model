@@ -10,6 +10,7 @@ import re
 import time
 import unicodedata
 from pathlib import Path
+from urllib.parse import urlparse
 
 import requests
 
@@ -18,6 +19,27 @@ DATA = ROOT / "data"
 RAW = DATA / "raw"
 DATA.mkdir(exist_ok=True)
 RAW.mkdir(exist_ok=True)
+
+
+def _load_dotenv(path: Path = ROOT / ".env") -> None:
+    """Load key=value pairs from .env into os.environ without overwriting existing env vars."""
+    if not path.exists():
+        return
+    try:
+        for raw in path.read_text(encoding="utf-8").splitlines():
+            line = raw.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, v = line.split("=", 1)
+            k = k.strip()
+            v = v.strip().strip('"').strip("'")
+            if k:
+                os.environ.setdefault(k, v)
+    except OSError:
+        pass
+
+
+_load_dotenv()
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 
@@ -100,21 +122,73 @@ def season_start_year(code: str) -> int:
 _session = requests.Session()
 _session.headers["User-Agent"] = "football-model/1.0 (+https://github.com)"
 
+DEFAULT_HTTP_TIMEOUT = 10.0
+DEFAULT_HTTP_RETRIES = 2
+DEFAULT_HTTP_BACKOFF = 1.0
+DEFAULT_HTTP_FAIL_THRESHOLD = 2
 
-def http_get(url: str, *, params=None, headers=None, timeout=30, retries=3, backoff=2.0):
-    """GET with retries. Returns a Response or None; never raises."""
-    for attempt in range(retries):
+_host_failures: dict[str, int] = {}
+_host_down: set[str] = set()
+
+
+def _env_float(name: str, default: float) -> float:
+    try:
+        return float(os.environ[name])
+    except (KeyError, ValueError):
+        return default
+
+
+def _env_int(name: str, default: int) -> int:
+    try:
+        return int(os.environ[name])
+    except (KeyError, ValueError):
+        return default
+
+
+def reset_http_state() -> None:
+    """Clear per-host failure tracking (useful in tests or long-lived processes)."""
+    _host_failures.clear()
+    _host_down.clear()
+
+
+def http_get(url: str, *, params=None, headers=None, timeout=None, retries=None, backoff=None):
+    """GET with retries and per-host fast-fail. Returns a Response or None; never raises.
+
+    Defaults can be overridden via environment variables:
+      HTTP_TIMEOUT (default 10s), HTTP_RETRIES (default 2),
+      HTTP_BACKOFF (default 1s), HTTP_FAIL_THRESHOLD (default 2; 0 disables fast-fail).
+    """
+    host = urlparse(url).netloc
+    fail_threshold = _env_int("HTTP_FAIL_THRESHOLD", DEFAULT_HTTP_FAIL_THRESHOLD)
+    if host and fail_threshold > 0 and host in _host_down:
+        return None
+    eff_timeout = _env_float("HTTP_TIMEOUT", DEFAULT_HTTP_TIMEOUT) if timeout is None else timeout
+    eff_retries = max(1, _env_int("HTTP_RETRIES", DEFAULT_HTTP_RETRIES) if retries is None else retries)
+    eff_backoff = _env_float("HTTP_BACKOFF", DEFAULT_HTTP_BACKOFF) if backoff is None else backoff
+    net_err = False
+    for attempt in range(eff_retries):
         try:
-            r = _session.get(url, params=params, headers=headers, timeout=timeout)
+            r = _session.get(url, params=params, headers=headers, timeout=eff_timeout)
+            if host:
+                _host_failures[host] = 0
             if r.status_code == 200:
                 return r
             if r.status_code in (401, 403, 404, 429):
                 log.warning("GET %s -> %s", url, r.status_code)
                 return r if r.status_code == 429 else None
-            log.warning("GET %s -> %s (attempt %d)", url, r.status_code, attempt + 1)
+            log.warning("GET %s -> %s (attempt %d/%d)", url, r.status_code, attempt + 1, eff_retries)
+            net_err = False
         except requests.RequestException as e:
-            log.warning("GET %s failed: %s (attempt %d)", url, e, attempt + 1)
-        time.sleep(backoff * (attempt + 1))
+            net_err = True
+            log.warning("GET %s failed: %s (attempt %d/%d)", url, e, attempt + 1, eff_retries)
+        if attempt + 1 < eff_retries:
+            time.sleep(eff_backoff * (attempt + 1))
+    if net_err and host and fail_threshold > 0:
+        _host_failures[host] = _host_failures.get(host, 0) + 1
+        if _host_failures[host] >= fail_threshold:
+            _host_down.add(host)
+            log.warning("Host %s unreachable after %d consecutive failures; skipping further requests this run",
+                        host, _host_failures[host])
     return None
 
 

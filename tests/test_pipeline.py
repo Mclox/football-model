@@ -186,7 +186,7 @@ class TestExtras(unittest.TestCase):
     def test_api_error_is_graceful(self):
         def broken(url, **kw):
             return FakeResp({"errors": {"token": "Error/Missing application key"}, "response": []})
-        with mock.patch.dict(os.environ, {"APIFOOTBALL_KEY": "bad"}), mock.patch.object(extras, "http_get", side_effect=broken):
+        with mock.patch.dict(os.environ, {"APIFOOTBALL_KEY": "bad"}, clear=True), mock.patch.object(extras, "http_get", side_effect=broken):
             out = extras.run(self.games, self.hist, "2627")
         self.assertFalse(out["games"]["g1"]["injury_data"])
         self.assertIn("application key", out["api_football_error"])
@@ -413,6 +413,63 @@ class TestOutput(unittest.TestCase):
                 mock.patch.object(notify.requests, "post", return_value=FakeResp({}, 204)) as post:
             self.assertTrue(notify.run(pred))
             self.assertEqual(post.call_args.kwargs["json"]["username"], "football-model")
+
+
+class TestHttpAndCacheFallback(unittest.TestCase):
+    def test_http_env_and_host_circuit_breaker(self):
+        import common
+        import requests
+        common.reset_http_state()
+        try:
+            with mock.patch.dict(os.environ, {"HTTP_TIMEOUT": "3", "HTTP_RETRIES": "1",
+                                              "HTTP_BACKOFF": "0", "HTTP_FAIL_THRESHOLD": "2"}), \
+                    mock.patch.object(common._session, "get", side_effect=requests.ConnectTimeout("timeout")) as get:
+                self.assertIsNone(common.http_get("https://down.invalid/a"))
+                self.assertIsNone(common.http_get("https://down.invalid/b"))
+                self.assertIsNone(common.http_get("https://down.invalid/c"))  # short-circuited
+                self.assertEqual(get.call_count, 2)
+                self.assertEqual(get.call_args.kwargs["timeout"], 3.0)
+        finally:
+            common.reset_http_state()
+
+    def test_cached_history_and_fixtures_fallback(self):
+        import datetime as dt
+        import json
+        import tempfile
+        import fetch
+        with tempfile.TemporaryDirectory() as tmp:
+            data_dir = Path(tmp)
+            raw_dir = data_dir / "raw"
+            raw_dir.mkdir()
+            (data_dir / "track_record.json").write_text(json.dumps({
+                "games": {
+                    "E0|2026-09-12|Arsenal|Chelsea": {
+                        "league": "E0", "date": "2026-09-12", "time": "15:00",
+                        "home": "Arsenal", "away": "Chelsea",
+                        "result": {"hg": 2, "ag": 1, "played": "2026-09-12"},
+                    }
+                }
+            }), encoding="utf-8")
+            (data_dir / "predictions.json").write_text(json.dumps({
+                "games": [{
+                    "league": "E0", "date": "2026-12-05", "time": "15:00",
+                    "home": "Arsenal", "away": "Liverpool", "book_spread": 0.01,
+                    "evals": [
+                        {"market": "1X2", "selection": "H", "avg_odds": 2.1, "odds": 2.2},
+                        {"market": "1X2", "selection": "D", "avg_odds": 3.4, "odds": 3.5},
+                        {"market": "1X2", "selection": "A", "avg_odds": 3.3, "odds": 3.4},
+                    ],
+                }]
+            }), encoding="utf-8")
+            with mock.patch.object(fetch, "DATA", data_dir), mock.patch.object(fetch, "RAW", raw_dir):
+                h = fetch.load_cached_history()
+                self.assertEqual(len(h), 1)
+                self.assertEqual(h.iloc[0]["HomeTeam"], "Arsenal")
+                self.assertEqual(h.iloc[0]["Season"], "2627")
+                fx = fetch.load_cached_fixtures(dt.date(2026, 12, 4))
+                self.assertEqual(len(fx), 1)
+                self.assertEqual(fx.iloc[0]["AvgH"], 2.1)
+                self.assertEqual(fx.iloc[0]["MaxH"], 2.2)
 
 
 if __name__ == "__main__":

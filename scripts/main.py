@@ -50,15 +50,15 @@ def _clean(o):
 def load_inputs(args, today: dt.date):
     if args.demo:
         demo = pd.Timestamp(args.demo)
-        hist = pd.read_csv(DATA / "history.csv", parse_dates=["Date"], low_memory=False)
-        hist["Season"] = hist["Season"].astype(str).str.zfill(4)
+        hist = fetch.load_cached_history()
+        if hist.empty:
+            return pd.DataFrame(), hist, pd.DataFrame()
         fx = hist[(hist["Date"] >= demo) & (hist["Date"] < demo + pd.Timedelta(days=7))].copy()
         fx["BookSpread"] = np.nan
         return fx.reset_index(drop=True), hist[hist["Date"] < demo].copy(), pd.DataFrame()
     if args.no_fetch:
-        fx = pd.read_csv(DATA / "fixtures.csv", parse_dates=["Date"]) if (DATA / "fixtures.csv").exists() else pd.DataFrame()
-        hist = pd.read_csv(DATA / "history.csv", parse_dates=["Date"], low_memory=False)
-        hist["Season"] = hist["Season"].astype(str).str.zfill(4)
+        fx = fetch.load_cached_fixtures(today)
+        hist = fetch.load_cached_history()
         ce = pd.read_csv(DATA / "clubelo.csv") if (DATA / "clubelo.csv").exists() else pd.DataFrame()
         return fx, hist, ce
     d = fetch.run(today)
@@ -152,8 +152,11 @@ def apply_ml(args, records, rows, odds_by_id, model, season, params, today) -> s
     if not records:
         return "no games"
     try:
-        if not args.demo and (args.retrain_ml or ml.bundle_stale()):
-            ml.train_final(today)
+        if not args.demo and not args.no_fetch and (args.retrain_ml or ml.bundle_stale()):
+            try:
+                ml.train_final(today)
+            except Exception:  # noqa: BLE001
+                log.warning("ML retrain failed, reusing existing model bundle:\n%s", traceback.format_exc(limit=2))
         bundle = ml.load_bundle()
         if not bundle:
             return "no trained model (run: python scripts/ml.py --train)"
