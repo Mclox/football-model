@@ -1930,5 +1930,33 @@
   "lat": 44.7321,
   "lon": 8.62269,
   "approx": true
+ },
+ "I2|Catanzaro": {
+  "query": "catanzaro",
+  "place": "Catanzaro",
+  "lat": 38.88247,
+  "lon": 16.60086,
+  "approx": true
+ },
+ "EC|Tamworth": {
+  "query": "tamworth",
+  "place": "Tamworth",
+  "lat": 52.63399,
+  "lon": -1.69587,
+  "approx": true
+ },
+ "D2|Magdeburg": {
+  "query": "magdeburg",
+  "place": "Magdeburg",
+  "lat": 52.13129,
+  "lon": 11.63189,
+  "approx": true
+ },
+ "D2|Kaiserslautern": {
+  "query": "kaiserslautern",
+  "place": "Kaiserslautern",
+  "lat": 49.443,
+  "lon": 7.77161,
+  "approx": true
  }
 }
