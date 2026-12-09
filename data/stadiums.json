@@ -1958,5 +1958,19 @@
   "lat": 49.443,
   "lon": 7.77161,
   "approx": true
+ },
+ "D2|Dresden": {
+  "query": "dresden",
+  "place": "Dresden",
+  "lat": 51.05089,
+  "lon": 13.73832,
+  "approx": true
+ },
+ "D2|Cottbus": {
+  "query": "cottbus",
+  "place": "Cottbus",
+  "lat": 51.75769,
+  "lon": 14.32888,
+  "approx": true
  }
 }
