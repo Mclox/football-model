@@ -1972,5 +1972,12 @@
   "lat": 51.75769,
   "lon": 14.32888,
   "approx": true
+ },
+ "E2|Milton Keynes Dons": {
+  "query": "milton",
+  "place": "Milton Keynes",
+  "lat": 52.04172,
+  "lon": -0.75583,
+  "approx": true
  }
 }
