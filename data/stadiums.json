@@ -1986,5 +1986,26 @@
   "lat": 38.2688,
   "lon": -7.38902,
   "approx": true
+ },
+ "F2|Sochaux": {
+  "query": "sochaux",
+  "place": "Sochaux",
+  "lat": 47.50808,
+  "lon": 6.82748,
+  "approx": true
+ },
+ "F2|Montpellier": {
+  "query": "montpellier",
+  "place": "Montpellier",
+  "lat": 43.61093,
+  "lon": 3.87635,
+  "approx": true
+ },
+ "T1|Kasimpasa": {
+  "query": "kasimpasa",
+  "place": "Kasımpaşa",
+  "lat": 41.03178,
+  "lon": 28.96842,
+  "approx": true
  }
 }
