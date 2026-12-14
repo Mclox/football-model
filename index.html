@@ -280,7 +280,7 @@ a { color: var(--accent); }
   const confCls = c => c >= 70 ? "" : c >= 50 ? "mid" : "low";
   const iso = d => d.toISOString().slice(0, 10);
   let DATA = null, DAY = null;
-  const ALL = new URLSearchParams(location.search).has("all");   // ?all shows the all-league tabs as well
+  const ALL = true;
   if (ALL) { document.getElementById("views").hidden = false; document.querySelectorAll(".alltab").forEach(b => b.hidden = false); document.getElementById("allfoot").hidden = false; document.getElementById("ptfoot").hidden = true; }
 
   const file = new URLSearchParams(location.search).has("demo") ? "data/predictions_demo.json" : "data/predictions.json";
@@ -406,8 +406,8 @@ a { color: var(--accent); }
     try { sessionStorage.setItem("view", v); } catch (e) {}
     if (v === "results" && !TRACK) loadTrack();
   }
-  let startView = "pt";
-  try { startView = (ALL && sessionStorage.getItem("view")) || "pt"; } catch (e) {}
+  let startView = "analysis";
+  try { startView = sessionStorage.getItem("view") || "analysis"; } catch (e) {}
   showView(startView);
 
   function loadTrack() {
