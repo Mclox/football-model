@@ -2007,5 +2007,12 @@
   "lat": 41.03178,
   "lon": 28.96842,
   "approx": true
+ },
+ "E0|Newcastle": {
+  "query": "newcastle",
+  "place": "Newcastle upon Tyne",
+  "lat": 54.97328,
+  "lon": -1.61396,
+  "approx": true
  }
 }
