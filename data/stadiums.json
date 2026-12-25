@@ -2028,5 +2028,19 @@
   "lat": 56.64382,
   "lon": -2.89001,
   "approx": true
+ },
+ "SC1|Partick": {
+  "query": "partick",
+  "place": "Partick",
+  "lat": 55.87075,
+  "lon": -4.30566,
+  "approx": true
+ },
+ "SC2|Airdrie Utd": {
+  "query": "airdrie",
+  "place": "Airdrie",
+  "lat": 55.86602,
+  "lon": -3.98025,
+  "approx": true
  }
 }
