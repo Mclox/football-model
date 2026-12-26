@@ -2042,5 +2042,19 @@
   "lat": 55.86602,
   "lon": -3.98025,
   "approx": true
+ },
+ "B1|St Truiden": {
+  "query": "sint truiden",
+  "place": "Sint-Truiden",
+  "lat": 50.81679,
+  "lon": 5.18647,
+  "approx": true
+ },
+ "I2|Pisa": {
+  "query": "pisa",
+  "place": "Pisa",
+  "lat": 43.70853,
+  "lon": 10.4036,
+  "approx": true
  }
 }
