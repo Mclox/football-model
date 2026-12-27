@@ -1,6 +1,6 @@
 {
  "league": "Liga Portugal Betclic",
- "generated_at": "2026-12-26T13:23:03Z",
+ "generated_at": "2026-12-27T13:32:53Z",
  "round_start": "2026-12-27",
  "round_end": "2026-12-30",
  "games": [
@@ -134,28 +134,28 @@
    "time": "18:45",
    "chances": {
     "H": 0.292,
-    "D": 0.283,
-    "A": 0.425,
-    "over25": 0.446,
-    "btts": 0.493
+    "D": 0.288,
+    "A": 0.42,
+    "over25": 0.445,
+    "btts": 0.495
    },
    "prices": {
-    "H": 2.97,
-    "D": 3.22,
-    "A": 2.23,
+    "H": 2.98,
+    "D": 3.18,
+    "A": 2.25,
     "over25": 2.08,
-    "under25": 1.67
+    "under25": 1.66
    },
    "best": [],
    "closest": {
     "market": "1X2",
     "selection": "A",
     "label": "Famalicao to win",
-    "p_model": 0.4246,
-    "odds": 2.23,
+    "p_model": 0.4201,
+    "odds": 2.25,
     "odds_source": "real",
-    "value": -0.0531,
-    "min_odds": 2.31,
+    "value": -0.0548,
+    "min_odds": 2.33,
     "researched": null
    }
   },
@@ -164,29 +164,29 @@
    "date": "2026-12-29",
    "time": "20:45",
    "chances": {
-    "H": 0.561,
-    "D": 0.25,
-    "A": 0.19,
-    "over25": 0.646,
-    "btts": 0.652
+    "H": 0.558,
+    "D": 0.251,
+    "A": 0.191,
+    "over25": 0.638,
+    "btts": 0.649
    },
    "prices": {
-    "H": 1.63,
-    "D": 3.98,
-    "A": 4.23,
-    "over25": 1.49,
-    "under25": 2.41
+    "H": 1.64,
+    "D": 3.97,
+    "A": 4.2,
+    "over25": 1.5,
+    "under25": 2.35
    },
    "best": [],
    "closest": {
     "market": "O/U 2.5",
     "selection": "Over",
     "label": "Over 2.5 goals",
-    "p_model": 0.6458,
-    "odds": 1.49,
+    "p_model": 0.6381,
+    "odds": 1.5,
     "odds_source": "real",
-    "value": -0.0378,
-    "min_odds": 1.52,
+    "value": -0.0429,
+    "min_odds": 1.54,
     "researched": null
    }
   },
@@ -195,29 +195,29 @@
    "date": "2026-12-30",
    "time": "20:15",
    "chances": {
-    "H": 0.353,
-    "D": 0.276,
-    "A": 0.371,
-    "over25": 0.512,
-    "btts": 0.526
+    "H": 0.354,
+    "D": 0.277,
+    "A": 0.369,
+    "over25": 0.511,
+    "btts": 0.528
    },
    "prices": {
     "H": 2.53,
-    "D": 3.27,
-    "A": 2.52,
+    "D": 3.26,
+    "A": 2.54,
     "over25": 1.82,
-    "under25": 1.9
+    "under25": 1.89
    },
    "best": [],
    "closest": {
     "market": "BTTS",
     "selection": "No",
     "label": "Both teams NOT to score",
-    "p_model": 0.4735,
-    "odds": 2.0,
+    "p_model": 0.472,
+    "odds": 2.01,
     "odds_source": "estimated",
-    "value": -0.053,
-    "min_odds": 2.07,
+    "value": -0.0513,
+    "min_odds": 2.08,
     "researched": null
    }
   }
