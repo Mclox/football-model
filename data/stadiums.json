@@ -2063,5 +2063,12 @@
   "lat": 53.57905,
   "lon": -0.65437,
   "approx": true
+ },
+ "EC|Forest Green": {
+  "query": "forest green",
+  "place": "Forest Green",
+  "lat": 51.16118,
+  "lon": -0.39662,
+  "approx": true
  }
 }
