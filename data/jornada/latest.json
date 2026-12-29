@@ -1,130 +1,37 @@
 {
  "league": "Liga Portugal Betclic",
- "generated_at": "2026-12-28T16:54:34Z",
- "round_start": "2026-12-28",
- "round_end": "2026-12-30",
+ "generated_at": "2026-12-29T15:12:45Z",
+ "round_start": "2026-12-29",
+ "round_end": "2027-01-02",
  "games": [
-  {
-   "match": "Maritimo v Sp Braga",
-   "date": "2026-12-28",
-   "time": "18:00",
-   "chances": {
-    "H": 0.176,
-    "D": 0.249,
-    "A": 0.574,
-    "over25": 0.479,
-    "btts": 0.461
-   },
-   "prices": {
-    "H": 4.95,
-    "D": 3.72,
-    "A": 1.64,
-    "over25": 1.87,
-    "under25": 1.84
-   },
-   "best": [],
-   "closest": {
-    "market": "BTTS",
-    "selection": "No",
-    "label": "Both teams NOT to score",
-    "p_model": 0.5387,
-    "odds": 1.8,
-    "odds_source": "estimated",
-    "value": -0.0303,
-    "min_odds": 1.82,
-    "researched": null
-   }
-  },
-  {
-   "match": "Gil Vicente v Arouca",
-   "date": "2026-12-28",
-   "time": "18:45",
-   "chances": {
-    "H": 0.447,
-    "D": 0.29,
-    "A": 0.263,
-    "over25": 0.457,
-    "btts": 0.514
-   },
-   "prices": {
-    "H": 2.04,
-    "D": 3.28,
-    "A": 3.52,
-    "over25": 2.04,
-    "under25": 1.7
-   },
-   "best": [],
-   "closest": {
-    "market": "Draw no bet",
-    "selection": "A",
-    "label": "Arouca draw no bet",
-    "p_model": 0.3702,
-    "odds": 2.45,
-    "odds_source": "estimated",
-    "value": -0.066,
-    "min_odds": 2.63,
-    "researched": null
-   }
-  },
-  {
-   "match": "Porto v Nacional",
-   "date": "2026-12-28",
-   "time": "20:45",
-   "chances": {
-    "H": 0.877,
-    "D": 0.086,
-    "A": 0.037,
-    "over25": 0.719,
-    "btts": 0.442
-   },
-   "prices": {
-    "H": 1.09,
-    "D": 9.53,
-    "A": 20.22,
-    "over25": 1.32,
-    "under25": 3.15
-   },
-   "best": [],
-   "closest": {
-    "market": "O/U 3.5",
-    "selection": "Over",
-    "label": "Over 3.5 goals",
-    "p_model": 0.5052,
-    "odds": 1.91,
-    "odds_source": "real",
-    "value": -0.0351,
-    "min_odds": 1.94,
-    "researched": null
-   }
-  },
   {
    "match": "Casa Pia v Famalicao",
    "date": "2026-12-29",
    "time": "18:45",
    "chances": {
-    "H": 0.307,
-    "D": 0.291,
-    "A": 0.403,
-    "over25": 0.46,
-    "btts": 0.507
+    "H": 0.315,
+    "D": 0.298,
+    "A": 0.386,
+    "over25": 0.442,
+    "btts": 0.503
    },
    "prices": {
-    "H": 2.81,
-    "D": 3.19,
-    "A": 2.39,
-    "over25": 2.01,
-    "under25": 1.71
+    "H": 2.78,
+    "D": 3.2,
+    "A": 2.49,
+    "over25": 2.08,
+    "under25": 1.68
    },
    "best": [],
    "closest": {
-    "market": "1X2",
+    "market": "Draw no bet",
     "selection": "A",
-    "label": "Famalicao to win",
-    "p_model": 0.4025,
-    "odds": 2.39,
-    "odds_source": "real",
-    "value": -0.038,
-    "min_odds": 2.43,
+    "label": "Famalicao draw no bet",
+    "p_model": 0.5507,
+    "odds": 1.72,
+    "odds_source": "estimated",
+    "value": -0.037,
+    "min_odds": 1.76,
     "researched": null
    }
   },
@@ -133,17 +40,17 @@
    "date": "2026-12-29",
    "time": "20:45",
    "chances": {
-    "H": 0.556,
-    "D": 0.256,
-    "A": 0.188,
-    "over25": 0.633,
-    "btts": 0.651
+    "H": 0.569,
+    "D": 0.249,
+    "A": 0.182,
+    "over25": 0.626,
+    "btts": 0.652
    },
    "prices": {
-    "H": 1.67,
-    "D": 3.87,
-    "A": 4.31,
-    "over25": 1.52,
+    "H": 1.68,
+    "D": 3.89,
+    "A": 4.48,
+    "over25": 1.56,
     "under25": 2.32
    },
    "best": [],
@@ -151,10 +58,10 @@
     "market": "BTTS",
     "selection": "Yes",
     "label": "Both teams to score",
-    "p_model": 0.6513,
-    "odds": 1.48,
+    "p_model": 0.6517,
+    "odds": 1.51,
     "odds_source": "estimated",
-    "value": -0.0361,
+    "value": -0.0159,
     "min_odds": 1.5,
     "researched": null
    }
@@ -164,29 +71,60 @@
    "date": "2026-12-30",
    "time": "20:15",
    "chances": {
-    "H": 0.363,
-    "D": 0.28,
-    "A": 0.357,
-    "over25": 0.512,
-    "btts": 0.529
+    "H": 0.365,
+    "D": 0.281,
+    "A": 0.354,
+    "over25": 0.508,
+    "btts": 0.539
    },
    "prices": {
-    "H": 2.48,
-    "D": 3.26,
-    "A": 2.61,
-    "over25": 1.82,
-    "under25": 1.9
+    "H": 2.5,
+    "D": 3.32,
+    "A": 2.65,
+    "over25": 1.81,
+    "under25": 1.92
    },
    "best": [],
    "closest": {
     "market": "BTTS",
     "selection": "No",
     "label": "Both teams NOT to score",
-    "p_model": 0.4705,
-    "odds": 2.01,
+    "p_model": 0.4613,
+    "odds": 2.08,
     "odds_source": "estimated",
-    "value": -0.0543,
-    "min_odds": 2.08,
+    "value": -0.0405,
+    "min_odds": 2.12,
+    "researched": null
+   }
+  },
+  {
+   "match": "Sp Lisbon v Santa Clara",
+   "date": "2027-01-02",
+   "time": "20:30",
+   "chances": {
+    "H": 0.742,
+    "D": 0.174,
+    "A": 0.084,
+    "over25": 0.602,
+    "btts": 0.476
+   },
+   "prices": {
+    "H": 1.25,
+    "D": 5.22,
+    "A": 9.34,
+    "over25": 1.59,
+    "under25": 2.18
+   },
+   "best": [],
+   "closest": {
+    "market": "O/U 2.5",
+    "selection": "Over",
+    "label": "Over 2.5 goals",
+    "p_model": 0.6017,
+    "odds": 1.59,
+    "odds_source": "real",
+    "value": -0.0433,
+    "min_odds": 1.63,
     "researched": null
    }
   }
