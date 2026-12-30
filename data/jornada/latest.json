@@ -1,71 +1,9 @@
 {
  "league": "Liga Portugal Betclic",
- "generated_at": "2026-12-29T15:12:45Z",
- "round_start": "2026-12-29",
- "round_end": "2027-01-02",
+ "generated_at": "2026-12-30T14:31:45Z",
+ "round_start": "2026-12-30",
+ "round_end": "2027-01-03",
  "games": [
-  {
-   "match": "Casa Pia v Famalicao",
-   "date": "2026-12-29",
-   "time": "18:45",
-   "chances": {
-    "H": 0.315,
-    "D": 0.298,
-    "A": 0.386,
-    "over25": 0.442,
-    "btts": 0.503
-   },
-   "prices": {
-    "H": 2.78,
-    "D": 3.2,
-    "A": 2.49,
-    "over25": 2.08,
-    "under25": 1.68
-   },
-   "best": [],
-   "closest": {
-    "market": "Draw no bet",
-    "selection": "A",
-    "label": "Famalicao draw no bet",
-    "p_model": 0.5507,
-    "odds": 1.72,
-    "odds_source": "estimated",
-    "value": -0.037,
-    "min_odds": 1.76,
-    "researched": null
-   }
-  },
-  {
-   "match": "Benfica v Sp Lisbon",
-   "date": "2026-12-29",
-   "time": "20:45",
-   "chances": {
-    "H": 0.569,
-    "D": 0.249,
-    "A": 0.182,
-    "over25": 0.626,
-    "btts": 0.652
-   },
-   "prices": {
-    "H": 1.68,
-    "D": 3.89,
-    "A": 4.48,
-    "over25": 1.56,
-    "under25": 2.32
-   },
-   "best": [],
-   "closest": {
-    "market": "BTTS",
-    "selection": "Yes",
-    "label": "Both teams to score",
-    "p_model": 0.6517,
-    "odds": 1.51,
-    "odds_source": "estimated",
-    "value": -0.0159,
-    "min_odds": 1.5,
-    "researched": null
-   }
-  },
   {
    "match": "Estoril v Alverca",
    "date": "2026-12-30",
@@ -102,29 +40,91 @@
    "date": "2027-01-02",
    "time": "20:30",
    "chances": {
-    "H": 0.742,
-    "D": 0.174,
-    "A": 0.084,
-    "over25": 0.602,
-    "btts": 0.476
+    "H": 0.704,
+    "D": 0.194,
+    "A": 0.102,
+    "over25": 0.598,
+    "btts": 0.512
    },
    "prices": {
-    "H": 1.25,
-    "D": 5.22,
-    "A": 9.34,
+    "H": 1.31,
+    "D": 4.9,
+    "A": 7.99,
     "over25": 1.59,
-    "under25": 2.18
+    "under25": 2.17
    },
    "best": [],
    "closest": {
     "market": "O/U 2.5",
     "selection": "Over",
     "label": "Over 2.5 goals",
-    "p_model": 0.6017,
+    "p_model": 0.5978,
     "odds": 1.59,
     "odds_source": "real",
-    "value": -0.0433,
-    "min_odds": 1.63,
+    "value": -0.0495,
+    "min_odds": 1.64,
+    "researched": null
+   }
+  },
+  {
+   "match": "Moreirense v Academico Viseu",
+   "date": "2027-01-03",
+   "time": "15:30",
+   "chances": {
+    "H": 0.359,
+    "D": 0.3,
+    "A": 0.341,
+    "over25": 0.475,
+    "btts": 0.536
+   },
+   "prices": {
+    "H": 2.51,
+    "D": 3.13,
+    "A": 2.68,
+    "over25": 1.98,
+    "under25": 1.72
+   },
+   "best": [],
+   "closest": {
+    "market": "O/U 2.5",
+    "selection": "Over",
+    "label": "Over 2.5 goals",
+    "p_model": 0.4749,
+    "odds": 1.98,
+    "odds_source": "real",
+    "value": -0.0597,
+    "min_odds": 2.06,
+    "researched": null
+   }
+  },
+  {
+   "match": "Guimaraes v Rio Ave",
+   "date": "2027-01-03",
+   "time": "20:30",
+   "chances": {
+    "H": 0.593,
+    "D": 0.24,
+    "A": 0.167,
+    "over25": 0.575,
+    "btts": 0.545
+   },
+   "prices": {
+    "H": 1.51,
+    "D": 4.09,
+    "A": 5.39,
+    "over25": 1.67,
+    "under25": 2.08
+   },
+   "best": [],
+   "closest": {
+    "market": "O/U 2.5",
+    "selection": "Over",
+    "label": "Over 2.5 goals",
+    "p_model": 0.5749,
+    "odds": 1.67,
+    "odds_source": "real",
+    "value": -0.0399,
+    "min_odds": 1.7,
     "researched": null
    }
   }
